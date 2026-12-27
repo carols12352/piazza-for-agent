@@ -42,6 +42,29 @@ MCP 服务运行在本机。如果要在普通 ChatGPT 聊天中使用，需要�
 
 Piazza Agent 使用非官方 Piazza 接口。有关访问规则，请查看 [Piazza 条款](https://legacy.piazza.com/legal/terms)。接口可能变化或停止工作。
 
+## 通过隧道在 ChatGPT 中使用
+
+你可以让本地 agent 帮你用 [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) 把服务接入 ChatGPT。你需要能访问 OpenAI Platform 的隧道设置，并且 ChatGPT 账号或工作区需要支持添加自定义 MCP 服务。OpenAI 的[使用说明](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)列出了工作区权限，个人账号能否使用请以实际界面为准。
+
+先安装 Piazza Agent 并登录。给本地 agent 终端和浏览器访问权限，然后把下面的内容发给它：
+
+```text
+帮我通过 OpenAI Secure MCP Tunnel 把 Piazza Agent Local 接入 ChatGPT。
+请遵循 https://developers.openai.com/api/docs/guides/secure-mcp-tunnels。
+本地 stdio MCP 服务使用已安装的 piazza-agent 可执行文件，参数为 serve。
+如果已有配置，请根据实际情况复用。
+
+请引导我创建关联到目标 ChatGPT 工作区的隧道，安装并运行 tunnel-client，
+然后在 ChatGPT 中添加自定义 MCP 服务。需要凭据时让我自己输入，
+不要输出或提交密钥。请验证隧道就绪，并从 ChatGPT 测试 list_courses。
+说明如何重启隧道，以及如何用 piazza-agent confirm 查看草稿。
+配置过程中不要发帖，也不要调用付费模型 API。
+```
+
+在 Platform 中创建隧道时，要关联正确的组织和 ChatGPT 工作区。运行时密钥需要 Tunnels Read 和 Use 权限，创建隧道需要 Read 和 Manage 权限。在 ChatGPT 中使用时，Mac 上的 `tunnel-client` 需要保持运行。添加自定义 MCP 服务时选择 Tunnel 和对应隧道，然后在聊天中选中创建的插件。实际入口和权限取决于账号和工作区。
+
+本地 agent 和 ChatGPT 的查询可能占用所选服务的模型额度，或按其 API 计费。ChatGPT 订阅和 API 是分开计费的。隧道运行时密钥用于连接认证，本身不等于调用了付费模型 API。隧道是否另有费用，请查看当时的价格和账号设置。
+
 ## 许可证与致谢
 
 本项目采用 MIT 许可证，基于 jadenpxrk 的 [mcp-piazza](https://github.com/jadenpxrk/mcp-piazza) 和 Hamza Faran、Philip Mallory、Ben Cook 的 [piazza-api](https://github.com/hfaran/piazza-api)。原项目的许可声明见 [NOTICE.md](NOTICE.md)。
