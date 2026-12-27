@@ -85,6 +85,23 @@ class Tests(unittest.TestCase):
             self.assertIn("@12", p.act(dict(op="feed", course="c1")))
             self.assertIn("Yes", p.act(dict(op="read", course="c1", number="12")))
 
+    def test_confirm_from_browser_sends_once(self):
+        http = p.ThreadingHTTPServer(("127.0.0.1", 0), p.Handler)
+        p.host = "127.0.0.1:" + str(http.server_port)
+        p.origin = "http://" + p.host
+        threading.Thread(target=http.serve_forever, daemon=True).start()
+        try:
+            data = dict(op="send", ticket=self.ticket, agree="yes")
+            with patch.object(p, "execute", side_effect=lambda q: bridge.action(self.client, q, None)):
+                response = requests.post(p.origin + p.token, headers={"Origin": p.origin}, data=data)
+                self.assertIn("Piazza returned post ID 11", response.text)
+                self.assertEqual(self.net.create_post.call_count, 1)
+                requests.post(p.origin + p.token, headers={"Origin": p.origin}, data=data)
+                self.assertEqual(self.net.create_post.call_count, 1)
+        finally:
+            http.shutdown()
+            http.server_close()
+
     def test_web(self):
         http = p.ThreadingHTTPServer(("127.0.0.1", 0), p.Handler)
         p.host = "127.0.0.1:" + str(http.server_port)
