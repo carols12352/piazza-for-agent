@@ -1,18 +1,20 @@
 # Piazza Agent Local
 
-[中文说明](README.zh-CN.md)
+[中文](README.zh-CN.md)
 
-A local MCP server for personal use with Piazza. An agent can list courses, search and read posts, and prepare a question. Posting requires your confirmation on the Mac.
+Piazza Agent connects your local AI agent to your Piazza courses. Ask it to find a post, catch you up on a discussion, or draft a question. When you're ready to post, review and confirm the draft on your Mac.
 
-This project uses an unofficial Piazza interface and is not affiliated with Piazza. Check [Piazza's terms](https://legacy.piazza.com/legal/terms) before use. The interface may change or stop working.
+## Get started
 
-## Install on macOS
+You'll need macOS, Python 3.11 or newer, and an MCP client such as Codex CLI or Claude Code.
 
-1. Install Python 3.11 or newer and a local MCP client such as Codex CLI or Claude Code.
-2. Download and extract the release archive. Double-click `install.command` and select your client. The installer downloads dependencies, creates a virtual environment in `~/.local/share/piazza-agent`, registers the MCP server, and opens a local sign-in page.
-3. Sign in with Piazza credentials or a browser session, then restart the agent client.
+1. Download and unzip the [latest release](https://github.com/carols12352/piazza-agent-local/releases/latest).
+2. Double-click `install.command`, then choose your agent. The installer downloads the dependencies, connects the MCP server, and opens a sign-in page.
+3. Sign in with your Piazza account or browser session, then restart your agent.
 
-The installer creates `~/.local/bin/piazza-agent`. If this directory is not on your PATH, use the full path. If a server named `piazza-agent` is already configured, check that configuration before running setup again. You may also install with `python3 -m pip install .` in an existing Python 3.11+ environment.
+The installer puts the CLI at `~/.local/bin/piazza-agent`. If that directory isn't on your PATH, use the full path. You can also install into an existing Python 3.11+ environment with `python3 -m pip install .`.
+
+## Commands
 
 ```text
 piazza-agent login         Open local login
@@ -22,16 +24,24 @@ piazza-agent serve         Run the MCP stdio server
 piazza-agent confirm       Review and confirm a prepared draft locally
 ```
 
-For another stdio MCP client, set its command to the absolute path of `piazza-agent` and its arguments to `["serve"]`.
+For another MCP client, use the absolute path to `piazza-agent` as the command and `["serve"]` as its arguments. If a server named `piazza-agent` already exists in your client, check that configuration before running setup again.
 
-## Posting and privacy
+## Reading and posting
 
-Ask the agent to prepare a question, then run `piazza-agent confirm` on the same Mac. Review the course, folder, title, body, and audience before confirming. Questions are named and visible to the class. Drafts expire after 10 minutes. If the result of publishing is unclear, check Piazza before retrying. Anonymous or private posts, replies, and attachments are not supported for writing. Reading and draft creation were tested against a real account. Publishing has only been tested with a mock, so live posting remains unverified.
+Try asking your agent to find recent course announcements or read a particular thread. Opening a post may mark it as read.
 
-The Piazza session is saved locally in `~/.config/mcp-piazza/cookies.json`, with permissions limited to your user. Course data returned to an agent may be sent to the provider of that agent. Reading a post may mark it as read. This CLI does not itself call a paid OpenAI model API.
+To ask a question, have the agent prepare a draft, then run `piazza-agent confirm` on the same Mac. You can check the course, folder, title, and text before posting. Drafts expire after 10 minutes. Posts are named and visible to the class. Writing replies, anonymous or private posts, and attachments isn't supported yet.
 
-The server is local. Ordinary ChatGPT requires a separate remote MCP connection or tunnel, which this package does not configure.
+Reading and drafting have been tested with a real Piazza account. Publishing has been tested with a mock, and live posting is still unverified. If a publishing attempt returns an unclear result, check Piazza before trying again.
 
-## License and acknowledgments
+## How it works
 
-The project is MIT licensed. It builds on [mcp-piazza](https://github.com/jadenpxrk/mcp-piazza) by jadenpxrk and [piazza-api](https://github.com/hfaran/piazza-api) by Hamza Faran, Philip Mallory and Ben Cook. Their license notices are included in [NOTICE.md](NOTICE.md).
+Your Piazza session stays in `~/.config/mcp-piazza/cookies.json`, with file permissions limited to your user. Course content returned to your agent may be sent to its provider. The CLI itself doesn't call an OpenAI model API.
+
+The MCP server runs locally. To use it from ordinary ChatGPT, you'll need to set up a remote MCP connection or tunnel separately.
+
+Piazza Agent uses an unofficial Piazza interface. See [Piazza's terms](https://legacy.piazza.com/legal/terms) for its rules on access. The interface may change or stop working.
+
+## License and credits
+
+This project is MIT licensed. It builds on [mcp-piazza](https://github.com/jadenpxrk/mcp-piazza) by jadenpxrk and [piazza-api](https://github.com/hfaran/piazza-api) by Hamza Faran, Philip Mallory, and Ben Cook. Their license notices are in [NOTICE.md](NOTICE.md).
