@@ -1,14 +1,14 @@
-# Piazza Agent Local
+# Piazza for Agent
 
 [中文](README.zh-CN.md)
 
-Piazza Agent connects your local AI agent to your Piazza courses. Ask it to find a post, catch you up on a discussion, or draft a question. When you're ready to post, review and confirm the draft on your Mac.
+Piazza for Agent connects your local AI agent to your Piazza courses. Ask it to find a post, catch you up on a discussion, or draft a question. When you're ready to post, review and confirm the draft on your Mac.
 
 ## Get started
 
 You'll need macOS, Python 3.11 or newer, and an MCP client such as Codex CLI or Claude Code.
 
-1. Download and unzip the [latest release](https://github.com/carols12352/piazza-agent/releases/latest).
+1. Download and unzip the [latest release](https://github.com/carols12352/piazza-for-agent/releases/latest).
 2. Double-click `install.command`, then choose your agent. The installer downloads the dependencies, connects the MCP server, and opens a sign-in page.
 3. Sign in with your Piazza account or browser session, then restart your agent.
 
@@ -40,16 +40,16 @@ Your Piazza session stays in `~/.config/mcp-piazza/cookies.json`, with file perm
 
 The MCP server runs locally. The next section explains how to connect it to ChatGPT.
 
-Piazza Agent uses an unofficial Piazza interface. See [Piazza's terms](https://legacy.piazza.com/legal/terms) for its rules on access. The interface may change or stop working.
+Piazza for Agent uses an unofficial Piazza interface. See [Piazza's terms](https://legacy.piazza.com/legal/terms) for its rules on access. The interface may change or stop working.
 
 ## Use it in ChatGPT with a tunnel
 
 A local agent can help connect this server to ChatGPT using [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels). You need access to OpenAI Platform tunnel settings and a ChatGPT account or workspace that can add a custom MCP server. Check [OpenAI’s availability guidance](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) for account and workspace requirements.
 
-Install Piazza Agent and sign in first. Give your local agent terminal and browser access, then paste:
+Install Piazza for Agent and sign in first. Give your local agent terminal and browser access, then paste:
 
 ```text
-Help me connect Piazza Agent Local to ChatGPT using OpenAI Secure MCP Tunnel.
+Help me connect Piazza for Agent to ChatGPT using OpenAI Secure MCP Tunnel.
 Follow https://developers.openai.com/api/docs/guides/secure-mcp-tunnels.
 Use the installed piazza-agent executable with the serve argument as the local
 stdio MCP server. Reuse existing configuration where appropriate.

@@ -1,14 +1,14 @@
-# Piazza Agent Local
+# Piazza for Agent
 
 [English](README.md)
 
-Piazza Agent 让本地 AI agent 访问你的 Piazza 课程。你可以让它查找帖子、整理讨论，或者起草一个问题。准备发帖时，在 Mac 上查看并确认草稿即可。
+Piazza for Agent 让本地 AI agent 访问你的 Piazza 课程。你可以让它查找帖子、整理讨论，或者起草一个问题。准备发帖时，在 Mac 上查看并确认草稿即可。
 
 ## 开始使用
 
 你需要一台 Mac、Python 3.11 或更新版本，以及 Codex CLI、Claude Code 等 MCP 客户端。
 
-1. 下载并解压[最新发行版](https://github.com/carols12352/piazza-agent/releases/latest)。
+1. 下载并解压[最新发行版](https://github.com/carols12352/piazza-for-agent/releases/latest)。
 2. 双击 `install.command`，选择你使用的 agent。安装程序会下载依赖、连接 MCP 服务并打开登录页面。
 3. 使用 Piazza 账号或浏览器会话登录，然后重启 agent。
 
@@ -40,16 +40,16 @@ Piazza 会话保存在本机 `~/.config/mcp-piazza/cookies.json`，文件权限�
 
 MCP 服务运行在本机。下一节介绍如何连接 ChatGPT。
 
-Piazza Agent 使用非官方 Piazza 接口。有关访问规则，请查看 [Piazza 条款](https://legacy.piazza.com/legal/terms)。接口可能变化或停止工作。
+Piazza for Agent 使用非官方 Piazza 接口。有关访问规则，请查看 [Piazza 条款](https://legacy.piazza.com/legal/terms)。接口可能变化或停止工作。
 
 ## 通过隧道在 ChatGPT 中使用
 
 你可以让本地 agent 帮你用 [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) 把服务接入 ChatGPT。你需要能访问 OpenAI Platform 的隧道设置，并且 ChatGPT 账号或工作区需要支持添加自定义 MCP 服务。账号和工作区要求见 [OpenAI 使用说明](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)。
 
-先安装 Piazza Agent 并登录。给本地 agent 终端和浏览器访问权限，然后把下面的内容发给它：
+先安装 Piazza for Agent 并登录。给本地 agent 终端和浏览器访问权限，然后把下面的内容发给它：
 
 ```text
-帮我通过 OpenAI Secure MCP Tunnel 把 Piazza Agent Local 接入 ChatGPT。
+帮我通过 OpenAI Secure MCP Tunnel 把 Piazza for Agent 接入 ChatGPT。
 请遵循 https://developers.openai.com/api/docs/guides/secure-mcp-tunnels。
 本地 stdio MCP 服务使用已安装的 piazza-agent 可执行文件，参数为 serve。
 如果已有配置，请根据实际情况复用。

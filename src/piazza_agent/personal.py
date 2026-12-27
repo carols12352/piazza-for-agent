@@ -99,9 +99,9 @@ def form(op, label, fields=""):
 
 
 def page(msg="", extra=""):
-    out = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Piazza Agent</title>
+    out = """<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Piazza for Agent</title>
 <style>body{background:#f2f5f9;color:#182a44;font:16px/1.55 system-ui;margin:48px auto;padding:0 20px;max-width:740px;overflow-wrap:anywhere}section{background:white;border:1px solid #dee5ee;padding:24px;border-radius:18px;margin:16px 0}h1,h2,h3,p{margin:0 0 14px}small,a{color:#336292}button,input,select,textarea{max-width:100%;font:inherit;border-radius:9px;padding:9px 14px;border:1px solid #ccd6e1;background:white;margin:4px 4px 4px 0;box-sizing:border-box}textarea,input{width:100%}button{background:#165a99;color:white;border:none;cursor:pointer;text-align:left}button:hover{background:#113b66}pre{font:inherit;white-space:pre-wrap;word-break:break-word}aside{background:#fff2d6;padding:14px;border-radius:12px}details{margin:14px 0}summary{cursor:pointer}form{margin:0}input[type=checkbox]{width:auto}b{color:#a94711}</style>"""
-    out += f'<small>Local Piazza Agent　 /　{e(state)}　 ·　 <a href="{token}">Refresh</a></small><h1>Piazza</h1>'
+    out += f'<small>Piazza for Agent　 /　{e(state)}　 ·　 <a href="{token}">Refresh</a></small><h1>Piazza</h1>'
     if msg or notice:
         out += "<aside>" + e(msg or notice) + "</aside>"
     if not session:
@@ -318,7 +318,7 @@ if __name__ == "__main__":
     except Exception:
         notice = "The saved session is unavailable. Please sign in again."
     threading.Thread(target=monitor, daemon=True).start()
-    print("Piazza Agent is running. Keep this window open and stop it from the browser.", flush=True)
+    print("Piazza for Agent is running. Keep this window open and stop it from the browser.", flush=True)
     for sig in (signal.SIGHUP, signal.SIGTERM):
         signal.signal(sig, lambda *_: sys.exit())
     try:
