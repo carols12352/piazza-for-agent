@@ -32,7 +32,7 @@ Try asking your agent to find recent course announcements or read a particular t
 
 To ask a question, have the agent prepare a draft, then run `piazza-agent confirm` on the same Mac. You can check the course, folder, title, and text before posting. Drafts expire after 10 minutes. Posts are named and visible to the class. Writing replies, anonymous or private posts, and attachments isn't supported yet.
 
-Reading and drafting have been tested with a real Piazza account. Publishing has been tested with a mock, and live posting is still unverified. If a publishing attempt returns an unclear result, check Piazza before trying again.
+Reading and drafting have been tested with a real Piazza account. Publishing has been tested with a mock. If a publishing attempt returns an unclear result, check Piazza before trying again.
 
 ## How it works
 
