@@ -8,7 +8,7 @@ Piazza Agent connects your local AI agent to your Piazza courses. Ask it to find
 
 You'll need macOS, Python 3.11 or newer, and an MCP client such as Codex CLI or Claude Code.
 
-1. Download and unzip the [latest release](https://github.com/carols12352/piazza-agent-local/releases/latest).
+1. Download and unzip the [latest release](https://github.com/carols12352/piazza-agent/releases/latest).
 2. Double-click `install.command`, then choose your agent. The installer downloads the dependencies, connects the MCP server, and opens a sign-in page.
 3. Sign in with your Piazza account or browser session, then restart your agent.
 
@@ -38,13 +38,13 @@ Reading and drafting have been tested with a real Piazza account. Publishing has
 
 Your Piazza session stays in `~/.config/mcp-piazza/cookies.json`, with file permissions limited to your user. Course content returned to your agent may be sent to its provider. The CLI itself doesn't call an OpenAI model API.
 
-The MCP server runs locally. To use it from ordinary ChatGPT, you'll need to set up a remote MCP connection or tunnel separately.
+The MCP server runs locally. The next section explains how to connect it to ChatGPT.
 
 Piazza Agent uses an unofficial Piazza interface. See [Piazza's terms](https://legacy.piazza.com/legal/terms) for its rules on access. The interface may change or stop working.
 
 ## Use it in ChatGPT with a tunnel
 
-A local agent can help connect this server to ChatGPT using [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels). You need access to OpenAI Platform tunnel settings and a ChatGPT account or workspace that can add a custom MCP server. OpenAI's [availability guidance](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) describes workspace access. Personal account availability can differ, so check what your account shows.
+A local agent can help connect this server to ChatGPT using [OpenAI Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels). You need access to OpenAI Platform tunnel settings and a ChatGPT account or workspace that can add a custom MCP server. Check [OpenAI’s availability guidance](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt) for account and workspace requirements.
 
 Install Piazza Agent and sign in first. Give your local agent terminal and browser access, then paste:
 
@@ -59,12 +59,12 @@ installing and running tunnel-client, and adding it as a custom MCP server in
 ChatGPT. Ask me to enter credentials myself and never print or commit keys.
 Verify tunnel readiness and test list_courses from ChatGPT. Explain how to
 restart the tunnel and how to review a draft with piazza-agent confirm. Do not
-post anything or invoke a paid model API during setup.
+post anything during setup.
 ```
 
-Create the tunnel in Platform with the appropriate organization and ChatGPT workspace. The runtime key needs Tunnels Read and Use; creating a tunnel requires Read and Manage. Keep `tunnel-client` running on the Mac when you use the ChatGPT connection. In ChatGPT, add a custom MCP server, select Tunnel, choose your tunnel, and select the resulting plugin in a conversation. Availability and permissions depend on the account and workspace.
+Create the tunnel in Platform with the appropriate organization and ChatGPT workspace. The runtime key needs Tunnels Read and Use; creating a tunnel requires Read and Manage. Keep `tunnel-client` running on the Mac when you use the ChatGPT connection. In ChatGPT, add a custom MCP server, select Tunnel, choose your tunnel, and select the resulting plugin in a conversation.
 
-A local agent or ChatGPT may use the model allowance or API billing of the service you choose. ChatGPT and API billing are separate. The tunnel runtime key authenticates the connection; it does not by itself mean a paid model API was called. Check current pricing and your account settings for any applicable tunnel charges.
+Your agent and ChatGPT use their respective model allowances. ChatGPT and API billing are separate. Check OpenAI’s current pricing for tunnel charges.
 
 ## License and credits
 

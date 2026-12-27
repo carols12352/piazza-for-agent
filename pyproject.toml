@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "piazza-agent-local"
-version = "1.0.2"
+version = "1.0.3"
 description = "Local Piazza MCP bridge for personal use"
 requires-python = ">=3.11"
 dependencies = ["mcp-piazza==0.1.0", "piazza-api==0.16.1", "fastmcp>=3,<5"]
